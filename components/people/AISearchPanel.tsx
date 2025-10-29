@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,8 @@ type Props = {
   onResults?: (res: any) => void;
   examples?: string[];
   autoSearchOnExampleClick?: boolean;
+  category?: string;
+  onRequireCategory?: (id: string, opts?: { skipAutoLoad?: boolean; presetResults?: any }) => void;
 };
 
 export default function AISearchPanel({
@@ -21,22 +23,39 @@ export default function AISearchPanel({
     "鼎正3年以上，交通方向",
   ],
   autoSearchOnExampleClick = true,
+  category = 'people',
+  onRequireCategory,
 }: Props) {
   const [q, setQ] = useState("");
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [filtersEcho, setFiltersEcho] = useState<any>(null);
 
+  useEffect(() => {
+    setFiltersEcho(null);
+    setErr(null);
+  }, [category]);
+
   async function run(qText: string) {
     if (!qText.trim()) return;
+    if (category !== 'people') {
+      onRequireCategory?.('people', { skipAutoLoad: true });
+    }
     setLoading(true);
     setErr(null);
-    try {
+  try {
       const r = await fetch(`/api/people/nlsearch?q=${encodeURIComponent(qText)}`, { cache: "no-store" });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const j = await r.json();
       setFiltersEcho(j.filters || null);
-      onResults?.(j);
+      const targetCategory = j.category ?? 'people';
+      onRequireCategory?.(targetCategory, {
+        skipAutoLoad: targetCategory === 'people' ? false : true,
+        presetResults: j,
+      });
+      if (targetCategory === category) {
+        onResults?.(j);
+      }
     } catch (e: any) {
       setErr(e?.message || "请求失败");
       onResults?.(null);
@@ -63,7 +82,9 @@ export default function AISearchPanel({
           onChange={(e) => setQ(e.target.value)}
           placeholder="自然语言: 鼎正5年以上 水利 单项过1亿…（1亿=10000万）"
         />
-        <Button disabled={loading} type="submit">{loading ? "解析中…" : "搜索"}</Button>
+        <Button disabled={loading} type="submit">
+          {loading ? "解析中…" : "搜索"}
+        </Button>
       </form>
 
       <div className="flex flex-wrap gap-2">
@@ -81,6 +102,11 @@ export default function AISearchPanel({
         </div>
       )}
       {err && <div className="text-sm text-red-600">错误：{err}</div>}
+      {category !== 'people' && (
+        <div className="text-xs text-muted-foreground">
+          智能检索将自动切换到“人员资料”分类展示结果。
+        </div>
+      )}
     </Card>
   );
 }

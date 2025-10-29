@@ -50,11 +50,11 @@ type Fewshot = {
 
 const FEWSHOTS: Fewshot[] = [
   {
-    query: '找鼎正工程咨询股份有限公司里有一级建造师证书、市政方向资质的人，按姓名升序排序',
+    query: '找鼎正工程咨询股份有限公司里有一级建造师证书、拿过国家科技进步奖的人，按姓名升序排序',
     answer: {
       company: '鼎正工程咨询股份有限公司',
       certificates: ['一级建造师'],
-      honor: '市政',
+      honor: '国家科技进步奖',
       sort: 'name_asc',
     },
   },
