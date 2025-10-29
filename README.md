@@ -1,2 +1,0 @@
-# AIModeRec
-test

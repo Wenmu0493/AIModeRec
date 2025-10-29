@@ -1,0 +1,17 @@
+{
+  "version": "cert-v1",
+  "persons": [
+    {
+      "slug": "zhou-ya-ping",
+      "name": "周亚萍",
+      "phone": "177****6889",
+      "employments": [
+        { "company": "鼎正工程咨询股份有限公司", "start": "2022-03-01" }
+      ],
+      "certificates": [
+        { "name": "一级造价工程师", "level": "安装", "issuedAt": "2019-07-18" },
+        { "name": "BIM高级工程师", "issuedAt": "2023-04-22" }
+      ]
+    }
+  ]
+}

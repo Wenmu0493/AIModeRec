@@ -1,0 +1,18 @@
+{
+  "version": "cert-v1",
+  "persons": [
+    {
+      "slug": "wang-qiu-shi",
+      "name": "王秋实",
+      "phone": "136****8651",
+      "employments": [
+        { "company": "台湾万海航运股份有限公司", "start": "2009-08-01", "end": "2017-05-01" },
+        { "company": "鼎正工程咨询股份有限公司", "start": "2017-06-01" }
+      ],
+      "certificates": [
+        { "name": "一级建造师", "level": "水利工程", "issuedAt": "2018-05-01" },
+        { "name": "安全生产考核B证", "issuedAt": "2021-03-12" }
+      ]
+    }
+  ]
+}
